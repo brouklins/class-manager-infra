@@ -344,6 +344,16 @@ resource "aws_lambda_function" "api" {
     aws_cloudwatch_log_group.lambda
   ]
 
+  # Terraform bootstraps the function with a tiny placeholder package so the
+  # resource can be created cheaply. Real application code is deployed later by
+  # the API pipeline and should not be reverted on future infra applies.
+  lifecycle {
+    ignore_changes = [
+      filename,
+      source_code_hash
+    ]
+  }
+
   tags = {
     Project     = var.project_name
     Environment = var.environment
