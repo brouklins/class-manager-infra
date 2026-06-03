@@ -1,0 +1,75 @@
+.background-customizable {
+  background:
+    radial-gradient(circle at top left, rgba(34, 211, 238, 0.16), transparent 28%),
+    radial-gradient(circle at top right, rgba(124, 58, 237, 0.2), transparent 34%),
+    linear-gradient(180deg, #050b14 0%, #09101c 40%, #050914 100%);
+}
+
+.banner-customizable {
+  padding: 34px 0 12px;
+  background: transparent;
+}
+
+.logo-customizable {
+  max-width: 220px;
+  max-height: 72px;
+}
+
+.label-customizable {
+  color: #cbd5e1;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.textDescription-customizable {
+  color: #94a3b8;
+}
+
+.idpDescription-customizable {
+  color: #94a3b8;
+}
+
+.legalText-customizable {
+  color: #94a3b8;
+}
+
+.submitButton-customizable {
+  height: 46px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #04111b;
+  background: linear-gradient(135deg, #22d3ee 0%, #14b8a6 55%, #7c3aed 100%);
+}
+
+.submitButton-customizable:hover {
+  color: #04111b;
+  opacity: 0.92;
+}
+
+.inputField-customizable {
+  height: 44px;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  color: #f8fafc;
+  background: rgba(2, 6, 23, 0.76);
+}
+
+.inputField-customizable:focus {
+  border-color: rgba(34, 211, 238, 0.72);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.12);
+  outline: 0;
+}
+
+.errorMessage-customizable {
+  border-radius: 16px;
+  border: 1px solid rgba(248, 113, 113, 0.2);
+  color: #fecaca;
+  background: rgba(127, 29, 29, 0.24);
+}
+
+.redirect-customizable {
+  color: #94a3b8;
+  font-size: 13px;
+}

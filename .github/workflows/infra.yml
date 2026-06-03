@@ -1,0 +1,83 @@
+name: Infra
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/infra.yml'
+      - 'live/**'
+      - 'modules/**'
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/infra.yml'
+      - 'live/**'
+      - 'modules/**'
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ vars.TERRAFORM_VERSION || '1.13.5' }}
+
+      - name: Setup Terragrunt
+        uses: autero1/action-terragrunt@v3
+        with:
+          terragrunt-version: ${{ vars.TERRAGRUNT_VERSION || '0.82.2' }}
+
+      - name: Terraform fmt
+        run: terraform fmt -check -recursive
+
+      - name: Terragrunt hclfmt
+        run: terragrunt hclfmt --check
+
+      - name: Terragrunt init
+        working-directory: live/prod
+        run: terragrunt init -input=false
+        env:
+          AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+
+      - name: Terragrunt validate
+        working-directory: live/prod
+        run: terragrunt validate
+        env:
+          AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+
+  apply:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: validate
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ vars.TERRAFORM_VERSION || '1.13.5' }}
+
+      - name: Setup Terragrunt
+        uses: autero1/action-terragrunt@v3
+        with:
+          terragrunt-version: ${{ vars.TERRAGRUNT_VERSION || '0.82.2' }}
+
+      - name: Terragrunt apply
+        working-directory: live/prod
+        run: terragrunt apply -auto-approve
+        env:
+          AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
